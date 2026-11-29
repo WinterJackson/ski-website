@@ -336,6 +336,9 @@
 
   function normalizeHeaderLinks(root) {
     if (!root) return;
+    var FIREFOX_URL = "https://addons.mozilla.org/en-GB/firefox/addon/ski-extension/";
+    var EDGE_URL = "https://microsoftedge.microsoft.com/addons/detail/ff755c46-b855-4e85-8b92-7e677f12624c";
+
     var routeMap = {
       features: "/#features",
       demo: "/#simulator",
@@ -346,7 +349,7 @@
     var externalMap = {
       github: "https://github.com/WinterJackson/ski",
       support: "https://paystack.shop/pay/ski-extension",
-      "get ski": "https://addons.mozilla.org/en-GB/firefox/addon/ski-extension/",
+      "get ski": FIREFOX_URL,
     };
     var links = root.querySelectorAll("a");
     for (var i = 0; i < links.length; i++) {
@@ -361,13 +364,79 @@
           a.setAttribute("href", routeMap[label]);
         }
       } else if (externalMap[label]) {
-        if (a.getAttribute("href") !== externalMap[label]) {
-          a.setAttribute("href", externalMap[label]);
+        if (label === "get ski") {
+          a.setAttribute("data-ski-get-trigger", "true");
+          a.setAttribute("href", "#get-ski");
+          a.removeAttribute("target");
+        } else {
+          if (a.getAttribute("href") !== externalMap[label]) {
+            a.setAttribute("href", externalMap[label]);
+          }
+          a.setAttribute("target", "_blank");
+          a.setAttribute("rel", "noopener noreferrer");
         }
-        a.setAttribute("target", "_blank");
-        a.setAttribute("rel", "noopener noreferrer");
       }
     }
+  }
+
+  function openInstallModal() {
+    var existing = document.getElementById("ski-install-backdrop");
+    if (existing) {
+      existing.hidden = false;
+      return;
+    }
+
+    var ua = (navigator.userAgent || "").toLowerCase();
+    var isEdge = ua.indexOf("edg/") !== -1 || ua.indexOf("edga/") !== -1;
+    var isFirefox = ua.indexOf("firefox/") !== -1 || ua.indexOf("fxios/") !== -1;
+
+    var backdrop = document.createElement("div");
+    backdrop.id = "ski-install-backdrop";
+    backdrop.className = "ski-install-backdrop";
+    backdrop.setAttribute("role", "dialog");
+    backdrop.setAttribute("aria-modal", "true");
+    backdrop.setAttribute("aria-labelledby", "ski-install-title");
+
+    backdrop.innerHTML =
+      '<div class="ski-install-modal">' +
+      '  <div class="ski-install-head">' +
+      '    <div>' +
+      '      <h3 class="ski-install-title" id="ski-install-title">Get Ski Extension</h3>' +
+      '      <p class="ski-install-sub">Choose your browser store. Free, zero-telemetry, MIT open source.</p>' +
+      '    </div>' +
+      '    <button type="button" class="ski-install-close" aria-label="Close">×</button>' +
+      '  </div>' +
+      '  <div class="ski-install-options">' +
+      '    <a class="ski-install-option" href="https://addons.mozilla.org/en-GB/firefox/addon/ski-extension/" target="_blank" rel="noopener noreferrer">' +
+      '      <div class="ski-install-option-left">' +
+      '        <span class="ski-install-option-name">Firefox &amp; Android' + (isFirefox ? '<span class="ski-install-badge">Recommended</span>' : '') + '</span>' +
+      '        <span class="ski-install-option-desc">Mozilla Add-ons · Desktop &amp; Firefox for Android</span>' +
+      '      </div>' +
+      '      <span class="ski-install-arrow">↗</span>' +
+      '    </a>' +
+      '    <a class="ski-install-option" href="https://microsoftedge.microsoft.com/addons/detail/ff755c46-b855-4e85-8b92-7e677f12624c" target="_blank" rel="noopener noreferrer">' +
+      '      <div class="ski-install-option-left">' +
+      '        <span class="ski-install-option-name">Microsoft Edge' + (isEdge ? '<span class="ski-install-badge">Recommended</span>' : '') + '</span>' +
+      '        <span class="ski-install-option-desc">Microsoft Edge Add-ons · Desktop (MV3)</span>' +
+      '      </div>' +
+      '      <span class="ski-install-arrow">↗</span>' +
+      '    </a>' +
+      '  </div>' +
+      '</div>';
+
+    backdrop.addEventListener("click", function (e) {
+      if (e.target === backdrop || (e.target && e.target.closest && e.target.closest(".ski-install-close"))) {
+        backdrop.hidden = true;
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !backdrop.hidden) {
+        backdrop.hidden = true;
+      }
+    });
+
+    document.body.appendChild(backdrop);
   }
 
   var SUN_SVG =
@@ -426,9 +495,17 @@
     });
 
     // Bypass Framer's stale client-side SPA router for static legal & blog pages
+    // and open 2-browser Install modal for header/drawer "Get Ski" buttons
     document.addEventListener(
       "click",
       function (e) {
+        var getTrigger = e.target && e.target.closest ? e.target.closest('[data-ski-get-trigger="true"]') : null;
+        if (getTrigger) {
+          e.preventDefault();
+          e.stopPropagation();
+          openInstallModal();
+          return;
+        }
         var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
         if (!a || a.target === "_blank" || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         try {
@@ -496,17 +573,53 @@
     updateThemeButtons();
   }
 
+  function enhanceHeroCtas() {
+    var btnRows = document.querySelectorAll(".framer-1njdhq4");
+    for (var i = 0; i < btnRows.length; i++) {
+      var row = btnRows[i];
+      var firefoxBtn = row.querySelector('a[href*="addons.mozilla.org"]');
+      if (firefoxBtn) {
+        firefoxBtn.setAttribute("href", "https://addons.mozilla.org/en-GB/firefox/addon/ski-extension/");
+        firefoxBtn.setAttribute("rel", "noopener noreferrer");
+        var ffSpan = firefoxBtn.querySelector("span.framer-text");
+        if (ffSpan && ffSpan.textContent && ffSpan.textContent.toLowerCase().indexOf("firefox") === -1) {
+          ffSpan.textContent = "Get for Firefox";
+        }
+        if (!row.querySelector('a[data-ski-edge-cta="true"]')) {
+          var edgeBtn = firefoxBtn.cloneNode(true);
+          edgeBtn.setAttribute("data-ski-edge-cta", "true");
+          edgeBtn.setAttribute(
+            "href",
+            "https://microsoftedge.microsoft.com/addons/detail/ff755c46-b855-4e85-8b92-7e677f12624c"
+          );
+          edgeBtn.setAttribute("target", "_blank");
+          edgeBtn.setAttribute("rel", "noopener noreferrer");
+          var edgeSpan = edgeBtn.querySelector("span.framer-text");
+          if (edgeSpan) edgeSpan.textContent = "Get for Edge";
+          else edgeBtn.textContent = "Get for Edge";
+          firefoxBtn.parentNode.insertBefore(edgeBtn, firefoxBtn.nextSibling);
+        }
+      }
+    }
+  }
+
   function enhanceFooter() {
     var footers = document.querySelectorAll("footer");
     for (var i = 0; i < footers.length; i++) {
       var ftr = footers[i];
       var links = ftr.querySelectorAll("a");
       var privLink = null;
+      var firefoxLink = null;
       for (var j = 0; j < links.length; j++) {
         var a = links[j];
         var h = a.getAttribute("href") || "";
         var txt = (a.textContent || "").trim().toLowerCase();
-        if (h.indexOf("index.html#") !== -1) {
+        if (h.indexOf("addons.mozilla.org") !== -1 || txt === "firefox add-ons") {
+          a.setAttribute("href", "https://addons.mozilla.org/en-GB/firefox/addon/ski-extension/");
+          a.setAttribute("target", "_blank");
+          a.setAttribute("rel", "noopener noreferrer");
+          firefoxLink = a;
+        } else if (h.indexOf("index.html#") !== -1) {
           a.setAttribute("href", "/" + h.slice(h.indexOf("#")));
         } else if (h === "blog.html" || h === "../blog.html" || txt === "blog & insights") {
           a.setAttribute("href", "/blog");
@@ -519,6 +632,26 @@
         ) {
           a.setAttribute("href", "/privacy");
           privLink = a;
+        }
+      }
+      if (firefoxLink && !ftr.querySelector('a[href*="microsoftedge.microsoft.com"]')) {
+        var ffRow = firefoxLink.closest("div[data-framer-name]");
+        if (ffRow && ffRow.parentNode) {
+          var edgeRow = ffRow.cloneNode(true);
+          edgeRow.setAttribute("data-framer-name", "ski-footer-link-edge");
+          var ea = edgeRow.querySelector("a");
+          if (ea) {
+            ea.setAttribute(
+              "href",
+              "https://microsoftedge.microsoft.com/addons/detail/ff755c46-b855-4e85-8b92-7e677f12624c"
+            );
+            ea.setAttribute("target", "_blank");
+            ea.setAttribute("rel", "noopener noreferrer");
+            var es = ea.querySelector("span");
+            if (es) es.textContent = "Microsoft Edge Add-ons";
+            else ea.textContent = "Microsoft Edge Add-ons";
+          }
+          ffRow.parentNode.insertBefore(edgeRow, ffRow.nextSibling);
         }
       }
       if (privLink && !ftr.querySelector('a[href="/cookies"]')) {
@@ -585,6 +718,7 @@
       scheduled = false;
       removeFramerBadge();
       enhanceHeader();
+      enhanceHeroCtas();
       enhanceFooter();
       ensureWidgetsMounted();
     }
@@ -603,6 +737,7 @@
   function boot() {
     removeFramerBadge();
     enhanceHeader();
+    enhanceHeroCtas();
     enhanceFooter();
     startDomGuard();
     injectSharedStyles();

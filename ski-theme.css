@@ -768,3 +768,154 @@ html[data-theme="light"] .ski-legal-bg .pgl-b {
     grid-template-columns: repeat(1, minmax(150px, 1fr)) !important;
   }
 }
+
+/* ==========================================================================
+   Install Browser Picker Modal & Dual-Browser Hero CTAs
+   ========================================================================== */
+.framer-CWzCm .framer-1njdhq4 {
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+}
+
+.framer-CWzCm a[data-ski-edge-cta="true"] {
+  background-color: var(--ski-surface, #121215) !important;
+  border: 1px solid var(--ski-border-strong, rgba(255, 255, 255, 0.22)) !important;
+}
+
+.framer-CWzCm a[data-ski-edge-cta="true"] p,
+.framer-CWzCm a[data-ski-edge-cta="true"] span {
+  color: var(--ski-text, #f4f4f5) !important;
+  --framer-text-color: var(--ski-text, #f4f4f5) !important;
+}
+
+.ski-install-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483600;
+  background: rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.ski-install-backdrop[hidden] {
+  display: none !important;
+}
+
+.ski-install-modal {
+  width: 100%;
+  max-width: 440px;
+  background: var(--ski-surface, #121215);
+  color: var(--ski-text, #f4f4f5);
+  border: 1px solid var(--ski-border-strong, rgba(255, 255, 255, 0.16));
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.ski-install-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.ski-install-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ski-text, #f4f4f5);
+}
+
+.ski-install-sub {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ski-text-muted, #a1a1aa);
+}
+
+.ski-install-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid var(--ski-border, rgba(255, 255, 255, 0.12));
+  background: transparent;
+  color: var(--ski-text-muted, #a1a1aa);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.ski-install-close:hover {
+  color: var(--ski-text, #f4f4f5);
+  background: var(--ski-toggle-hover, rgba(255, 255, 255, 0.08));
+}
+
+.ski-install-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ski-install-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--ski-border, rgba(255, 255, 255, 0.12));
+  background: var(--ski-bg, #09090b);
+  color: var(--ski-text, #f4f4f5);
+  text-decoration: none;
+  transition: border-color 0.15s ease, transform 0.12s ease, background-color 0.15s ease;
+}
+
+.ski-install-option:hover {
+  border-color: #3ea6ff;
+  transform: translateY(-1px);
+}
+
+.ski-install-option-left {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.ski-install-option-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ski-text, #f4f4f5);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ski-install-option-desc {
+  font-size: 12.5px;
+  color: var(--ski-text-muted, #a1a1aa);
+}
+
+.ski-install-badge {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(62, 166, 255, 0.16);
+  color: #3ea6ff;
+}
+
+.ski-install-arrow {
+  font-size: 16px;
+  color: #3ea6ff;
+  flex-shrink: 0;
+}
