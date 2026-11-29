@@ -337,7 +337,7 @@
   function normalizeHeaderLinks(root) {
     if (!root) return;
     var FIREFOX_URL = "https://addons.mozilla.org/en-GB/firefox/addon/ski-extension/";
-    var EDGE_URL = "https://microsoftedge.microsoft.com/addons/detail/ff755c46-b855-4e85-8b92-7e677f12624c";
+    var EDGE_URL = "https://microsoftedge.microsoft.com/addons/detail/pioiiocaghilendifkgpmmflioejdjgh";
 
     var routeMap = {
       features: "/#features",
@@ -414,7 +414,7 @@
       '      </div>' +
       '      <span class="ski-install-arrow">↗</span>' +
       '    </a>' +
-      '    <a class="ski-install-option" href="https://microsoftedge.microsoft.com/addons/detail/ff755c46-b855-4e85-8b92-7e677f12624c" target="_blank" rel="noopener noreferrer">' +
+      '    <a class="ski-install-option" href="https://microsoftedge.microsoft.com/addons/detail/pioiiocaghilendifkgpmmflioejdjgh" target="_blank" rel="noopener noreferrer">' +
       '      <div class="ski-install-option-left">' +
       '        <span class="ski-install-option-name">Microsoft Edge' + (isEdge ? '<span class="ski-install-badge">Recommended</span>' : '') + '</span>' +
       '        <span class="ski-install-option-desc">Microsoft Edge Add-ons · Desktop (MV3)</span>' +
@@ -590,7 +590,7 @@
           edgeBtn.setAttribute("data-ski-edge-cta", "true");
           edgeBtn.setAttribute(
             "href",
-            "https://microsoftedge.microsoft.com/addons/detail/ff755c46-b855-4e85-8b92-7e677f12624c"
+            "https://microsoftedge.microsoft.com/addons/detail/pioiiocaghilendifkgpmmflioejdjgh"
           );
           edgeBtn.setAttribute("target", "_blank");
           edgeBtn.setAttribute("rel", "noopener noreferrer");
@@ -643,7 +643,7 @@
           if (ea) {
             ea.setAttribute(
               "href",
-              "https://microsoftedge.microsoft.com/addons/detail/ff755c46-b855-4e85-8b92-7e677f12624c"
+              "https://microsoftedge.microsoft.com/addons/detail/pioiiocaghilendifkgpmmflioejdjgh"
             );
             ea.setAttribute("target", "_blank");
             ea.setAttribute("rel", "noopener noreferrer");
