@@ -389,6 +389,7 @@
     var ua = (navigator.userAgent || "").toLowerCase();
     var isEdge = ua.indexOf("edg/") !== -1 || ua.indexOf("edga/") !== -1;
     var isFirefox = ua.indexOf("firefox/") !== -1 || ua.indexOf("fxios/") !== -1;
+    var isChrome = !isEdge && !isFirefox && (ua.indexOf("chrome/") !== -1 || ua.indexOf("chromium/") !== -1 || ua.indexOf("crios/") !== -1);
 
     var backdrop = document.createElement("div");
     backdrop.id = "ski-install-backdrop";
@@ -402,7 +403,7 @@
       '  <div class="ski-install-head">' +
       '    <div>' +
       '      <h3 class="ski-install-title" id="ski-install-title">Get Ski Extension</h3>' +
-      '      <p class="ski-install-sub">Choose your browser store. Free, zero-telemetry, MIT open source.</p>' +
+      '      <p class="ski-install-sub">Choose your browser. Free, zero-telemetry, MIT open source.</p>' +
       '    </div>' +
       '    <button type="button" class="ski-install-close" aria-label="Close">×</button>' +
       '  </div>' +
@@ -420,6 +421,13 @@
       '        <span class="ski-install-option-desc">Microsoft Edge Add-ons · Desktop (MV3)</span>' +
       '      </div>' +
       '      <span class="ski-install-arrow">↗</span>' +
+      '    </a>' +
+      '    <a class="ski-install-option" href="/chrome">' +
+      '      <div class="ski-install-option-left">' +
+      '        <span class="ski-install-option-name">Google Chrome (Manual ZIP)' + (isChrome ? '<span class="ski-install-badge">Recommended</span>' : '') + '</span>' +
+      '        <span class="ski-install-option-desc" id="ski-modal-chrome-desc">95.6 KB ZIP · Step-by-step Load Unpacked guide</span>' +
+      '      </div>' +
+      '      <span class="ski-install-arrow">→</span>' +
       '    </a>' +
       '  </div>' +
       '</div>';
@@ -512,7 +520,7 @@
           var u = new URL(a.getAttribute("href"), window.location.origin);
           if (u.origin !== window.location.origin) return;
           var p = u.pathname.replace(/\.html$/, "");
-          if (p === "/privacy" || p === "/cookies" || p === "/terms" || p === "/blog" || p.indexOf("/blog/") === 0) {
+          if (p === "/privacy" || p === "/cookies" || p === "/terms" || p === "/chrome" || p === "/blog" || p.indexOf("/blog/") === 0) {
             e.preventDefault();
             e.stopPropagation();
             window.location.assign(p + u.search + u.hash);
@@ -599,6 +607,19 @@
           else edgeBtn.textContent = "Get for Edge";
           firefoxBtn.parentNode.insertBefore(edgeBtn, firefoxBtn.nextSibling);
         }
+        if (!row.querySelector('a[data-ski-chrome-cta="true"]')) {
+          var chromeBtn = firefoxBtn.cloneNode(true);
+          chromeBtn.setAttribute("data-ski-edge-cta", "true");
+          chromeBtn.setAttribute("data-ski-chrome-cta", "true");
+          chromeBtn.setAttribute("href", "/chrome");
+          chromeBtn.removeAttribute("target");
+          chromeBtn.removeAttribute("rel");
+          var chromeSpan = chromeBtn.querySelector("span.framer-text");
+          if (chromeSpan) chromeSpan.textContent = "Get for Chrome";
+          else chromeBtn.textContent = "Get for Chrome";
+          var afterNode = row.querySelector('a[data-ski-edge-cta="true"]') || firefoxBtn;
+          afterNode.parentNode.insertBefore(chromeBtn, afterNode.nextSibling);
+        }
       }
     }
   }
@@ -652,6 +673,21 @@
             else ea.textContent = "Microsoft Edge Add-ons";
           }
           ffRow.parentNode.insertBefore(edgeRow, ffRow.nextSibling);
+
+          if (!ftr.querySelector('a[href="/chrome"]')) {
+            var chromeRow = ffRow.cloneNode(true);
+            chromeRow.setAttribute("data-framer-name", "ski-footer-link-chrome");
+            var ca2 = chromeRow.querySelector("a");
+            if (ca2) {
+              ca2.setAttribute("href", "/chrome");
+              ca2.removeAttribute("target");
+              ca2.removeAttribute("rel");
+              var cs2 = ca2.querySelector("span");
+              if (cs2) cs2.textContent = "Chrome (Manual ZIP)";
+              else ca2.textContent = "Chrome (Manual ZIP)";
+            }
+            edgeRow.parentNode.insertBefore(chromeRow, edgeRow.nextSibling);
+          }
         }
       }
       if (privLink && !ftr.querySelector('a[href="/cookies"]')) {
