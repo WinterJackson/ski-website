@@ -118,22 +118,22 @@
       <h2 style="margin-top:0">1. Download the Latest Chrome Package</h2>
       <p style="margin-bottom:0">Download the extension ZIP file below. This page automatically checks GitHub Releases so you always get the newest build. Need older versions or Firefox/Edge archives? <a href="/releases">View Version History →</a></p>
     </div>
-    <a id="ski-chrome-dl-btn" class="ski-chrome-dl-btn" href="/downloads/ski-chrome-latest.zip" download="ski-1.0.3-chrome.zip">
+    <a id="ski-chrome-dl-btn" class="ski-chrome-dl-btn" href="/downloads/ski-chrome-latest.zip" download="ski-1.0.4-chrome.zip">
       ⬇ Download Chrome ZIP
     </a>
   </div>
   <div class="ski-chrome-meta-grid">
     <div class="ski-chrome-meta-item">
       <span class="ski-chrome-meta-label">Latest Version</span>
-      <strong id="ski-chrome-version">v1.0.3</strong>
+      <strong id="ski-chrome-version">v1.0.4</strong>
     </div>
     <div class="ski-chrome-meta-item">
       <span class="ski-chrome-meta-label">File Name</span>
-      <strong id="ski-chrome-filename">ski-1.0.3-chrome.zip</strong>
+      <strong id="ski-chrome-filename">ski-1.0.4-chrome.zip</strong>
     </div>
     <div class="ski-chrome-meta-item">
       <span class="ski-chrome-meta-label">Download Size</span>
-      <strong id="ski-chrome-size">97.2 KB (99,581 bytes)</strong>
+      <strong id="ski-chrome-size">101.5 KB (103,982 bytes)</strong>
     </div>
     <div class="ski-chrome-meta-item">
       <span class="ski-chrome-meta-label">Format &amp; Source</span>
@@ -147,7 +147,7 @@
   <ol class="ski-chrome-steps">
     <li>
       <strong>Extract (Unzip) the downloaded file</strong>
-      <p>Right-click <code id="ski-chrome-zip-inline">ski-1.0.3-chrome.zip</code> in your Downloads folder and choose <em>Extract All…</em> (Windows) or double-click to unzip (macOS/Linux). Move the extracted folder somewhere permanent like <code>Documents/Ski-Extension</code> — <strong>do not delete this folder</strong>, because Chrome runs the extension directly from it.</p>
+      <p>Right-click <code id="ski-chrome-zip-inline">ski-1.0.4-chrome.zip</code> in your Downloads folder and choose <em>Extract All…</em> (Windows) or double-click to unzip (macOS/Linux). Move the extracted folder somewhere permanent like <code>Documents/Ski-Extension</code> — <strong>do not delete this folder</strong>, because Chrome runs the extension directly from it.</p>
     </li>
     <li>
       <strong>Open Chrome Extensions</strong>
@@ -188,7 +188,7 @@
   var inlineEl = document.getElementById("ski-chrome-zip-inline");
 
   function fmtSize(bytes) {
-    if (!bytes || typeof bytes !== "number") return "97.2 KB";
+    if (!bytes || typeof bytes !== "number") return "101.5 KB";
     return (bytes / 1024).toFixed(1) + " KB (" + bytes.toLocaleString() + " bytes)";
   }
 
@@ -231,7 +231,7 @@
       if (!asset) return;
       var payload = {
         ts: Date.now(),
-        tag: rel.tag_name || "v1.0.3",
+        tag: rel.tag_name || "v1.0.4",
         asset: {
           name: asset.name,
           size: asset.size,

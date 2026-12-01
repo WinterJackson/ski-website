@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Version History &amp; Platform Downloads | Ski Extension</title>
-<meta name="description" content="Browse Ski Extension release history from v0.1.0 to v1.0.3 with detailed feature upgrades, bug fixes, and direct downloads for Chrome, Firefox, Edge, Android, and Source Code.">
+<meta name="description" content="Browse Ski Extension release history from v0.1.0 to v1.0.4 with detailed feature upgrades, bug fixes, and direct downloads for Chrome, Firefox, Edge, Android, Smart TV browsers, and Source Code.">
 <link rel="canonical" href="https://ski.xinteck.co.ke/releases">
 <link rel="icon" type="image/png" href="/icon/128.png">
 <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
@@ -108,9 +108,9 @@
 </dialog>
 
 <main class="ski-legal-main">
-<div class="ski-legal-badge"><span>Release Archive · v0.1.0 → v1.0.3</span></div>
+<div class="ski-legal-badge"><span>Release Archive · v0.1.0 → v1.0.4</span></div>
 <h1 class="ski-legal-title">Version History &amp; Downloads</h1>
-<p class="ski-legal-meta">Detailed upgrades and direct package archives for every Ski Extension release across Chrome, Brave, Arc, Vivaldi, Opera, Firefox Desktop &amp; Android, Microsoft Edge, Kiwi Browser, and Source Code.</p>
+<p class="ski-legal-meta">Detailed upgrades and direct package archives for every Ski Extension release across Chrome, Brave, Arc, Vivaldi, Opera, Firefox Desktop &amp; Android, Microsoft Edge, Kiwi Browser, Smart TV / HTPC browsers, and Source Code.</p>
 
 <section class="ski-rel-platforms-summary" aria-label="Supported Browser Platforms">
   <div class="ski-rel-plat-box">
@@ -133,8 +133,9 @@
 
 <div class="ski-rel-toolbar">
   <div class="ski-rel-pills" id="ski-rel-filter-pills" role="tablist" aria-label="Filter by release version">
-    <button type="button" class="ski-rel-pill is-active" data-ver-filter="all">All Versions (5)</button>
-    <a class="ski-rel-pill" href="#v1.0.3" data-ver-filter="v1.0.3">v1.0.3 Latest</a>
+    <button type="button" class="ski-rel-pill is-active" data-ver-filter="all">All Versions (6)</button>
+    <a class="ski-rel-pill" href="#v1.0.4" data-ver-filter="v1.0.4">v1.0.4 Latest</a>
+    <a class="ski-rel-pill" href="#v1.0.3" data-ver-filter="v1.0.3">v1.0.3</a>
     <a class="ski-rel-pill" href="#v1.0.2" data-ver-filter="v1.0.2">v1.0.2</a>
     <a class="ski-rel-pill" href="#v1.0.1" data-ver-filter="v1.0.1">v1.0.1</a>
     <a class="ski-rel-pill" href="#v1.0.0" data-ver-filter="v1.0.0">v1.0.0</a>
@@ -143,12 +144,86 @@
   <a class="ski-rel-pill" href="https://github.com/WinterJackson/ski/releases" target="_blank" rel="noopener noreferrer">GitHub Releases ↗</a>
 </div>
 
+<!-- v1.0.4 -->
+<article class="ski-legal-card ski-rel-card ski-rel-card--latest" id="v1.0.4" data-version="v1.0.4">
+  <div class="ski-rel-head">
+    <div class="ski-rel-ver-row">
+      <h2 class="ski-rel-ver">v1.0.4</h2>
+      <span class="ski-rel-tag ski-rel-tag--latest">Latest Release</span>
+    </div>
+    <span class="ski-rel-date">2026-12-01</span>
+  </div>
+  <p class="ski-rel-summary">Adds full <strong>Phone, Tablet, Shorts &amp; Smart TV</strong> support with per-device Auto-Skip defaults, upgrades ad dimming to a <strong>100% Solid Blackout Curtain</strong> with a live <strong>10%–100% Opacity Slider</strong>, elevates the Skip button reliably above the curtain in Manual Mode, and blackouts post-ad thumbnail/website-link interstitials.</p>
+
+  <div class="ski-rel-changes">
+    <div class="ski-rel-group">
+      <span class="ski-rel-group-title ski-rel-group-title--added">Added</span>
+      <ul>
+        <li><strong>Solid Blackout Curtain &amp; Adjustable Opacity</strong> (<code>dimOpacity</code>, <code>10%–100%</code>, default <code>100%</code> solid black) via dual <code>::after</code> + physical overlay node, live opacity slider in Options, and quick <strong>Dim Ads</strong> toggle in Popup.</li>
+        <li><strong>Smart TV, Mobile Web &amp; Tablet Auto-Skip Defaults</strong> via per-device local storage init (<code>ski_device_autoskip_init</code>) so phones, tablets (even in Desktop-site mode), and TVs default to Auto-Skip ON without overwriting desktop Sync settings or enabling on touchscreen laptops.</li>
+        <li><strong>Smart TV Remote &amp; 10-Foot UI Support</strong>: <code>MediaTrackNext</code>, <code>MediaFastForward</code>, <code>ColorF0Red–F3Blue</code>, context-aware <code>Enter</code>/<code>OK</code> with <code>event.key</code> fallback, scaled TV toasts, and D-Pad focus rings.</li>
+        <li><strong>Shorts &amp; Mobile Navigation</strong>: <code>#shorts-player</code> priority on <code>/shorts</code>, <code>ytlr-*</code> Leanback selectors, and <code>state-navigateend</code> / <code>popstate</code> / <code>hashchange</code> / <code>navigatesuccess</code> listeners with 10s retry window.</li>
+      </ul>
+    </div>
+    <div class="ski-rel-group">
+      <span class="ski-rel-group-title ski-rel-group-title--changed">Improved</span>
+      <ul>
+        <li><strong>Mode-Aware Curtain Stacking</strong>: Auto-Skip locks the blackout curtain 100% solid with zero elevated ad overlays; Manual Mode elevates the native Skip button cleanly above the curtain while keeping wrapper/interstitial backgrounds transparent.</li>
+        <li>Prioritized inner <code>.html5-video-player</code> over outer <code>ytm-player</code> wrappers in both <code>getPlayerElement()</code> and <code>ski-main.js</code>.</li>
+        <li>Moved hotkey capture listener to <code>window</code> with <code>stopImmediatePropagation()</code>, Shadow DOM <code>composedPath()</code> checks, and 120ms escalation guarded by <code>readyState &gt;= 2</code>.</li>
+      </ul>
+    </div>
+    <div class="ski-rel-group">
+      <span class="ski-rel-group-title ski-rel-group-title--fixed">Fixed</span>
+      <ul>
+        <li>Fixed Manual Mode Skip button detection and visibility when parent overlay layers use <code>pointer-events: none</code> or update countdowns via <code>characterData</code>.</li>
+        <li>Eliminated white background bleed on post-ad <code>.ytp-ad-action-interstitial</code> thumbnail/website cards using multi-overlay <code>isAdShowing()</code> matching and transparent wrapper rules.</li>
+        <li>Removed duplicate ancestor <code>.click()</code> calls that could corrupt Ad 1 → Ad 2 transitions and restored <code>ski-ad-dim</code> immediately if YouTube overwrites <code>player.className</code>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="ski-rel-dl-section">
+    <p class="ski-rel-dl-heading">Downloads for v1.0.4 (All Supported Platforms)</p>
+    <div class="ski-rel-dl-grid">
+      <a class="ski-rel-dl-item" href="/downloads/ski-chrome-latest.zip" download="ski-1.0.4-chrome.zip" data-gh-asset="v1.0.4:chrome">
+        <div class="ski-rel-dl-info">
+          <span class="ski-rel-dl-plat">Chrome · Brave · Arc · Vivaldi · Opera · Kiwi (Android)</span>
+          <span class="ski-rel-dl-meta">ski-1.0.4-chrome.zip · MV3 Package · 101.5 KB</span>
+        </div>
+        <span class="ski-rel-dl-action">⬇ ZIP</span>
+      </a>
+      <a class="ski-rel-dl-item" href="/downloads/ski-firefox-latest.zip" download="ski-1.0.4-firefox.zip" data-gh-asset="v1.0.4:firefox">
+        <div class="ski-rel-dl-info">
+          <span class="ski-rel-dl-plat">Firefox (Desktop, Android &amp; Smart TV)</span>
+          <span class="ski-rel-dl-meta">ski-1.0.4-firefox.zip · MV2 Package · 101.5 KB</span>
+        </div>
+        <span class="ski-rel-dl-action">⬇ ZIP</span>
+      </a>
+      <a class="ski-rel-dl-item" href="https://microsoftedge.microsoft.com/addons/detail/pioiiocaghilendifkgpmmflioejdjgh" target="_blank" rel="noopener noreferrer">
+        <div class="ski-rel-dl-info">
+          <span class="ski-rel-dl-plat">Microsoft Edge (Store + MV3 ZIP)</span>
+          <span class="ski-rel-dl-meta">Edge Add-ons Store · or load ski-1.0.4-chrome.zip</span>
+        </div>
+        <span class="ski-rel-dl-action">Store ↗</span>
+      </a>
+      <a class="ski-rel-dl-item" href="/downloads/ski-sources-latest.zip" download="ski-1.0.4-sources.zip" data-gh-asset="v1.0.4:sources">
+        <div class="ski-rel-dl-info">
+          <span class="ski-rel-dl-plat">Source Code Archive</span>
+          <span class="ski-rel-dl-meta">ski-1.0.4-sources.zip · Full WXT/TS Source · 208.5 KB</span>
+        </div>
+        <span class="ski-rel-dl-action">⬇ ZIP</span>
+      </a>
+    </div>
+  </div>
+</article>
+
 <!-- v1.0.3 -->
-<article class="ski-legal-card ski-rel-card ski-rel-card--latest" id="v1.0.3" data-version="v1.0.3">
+<article class="ski-legal-card ski-rel-card" id="v1.0.3" data-version="v1.0.3">
   <div class="ski-rel-head">
     <div class="ski-rel-ver-row">
       <h2 class="ski-rel-ver">v1.0.3</h2>
-      <span class="ski-rel-tag ski-rel-tag--latest">Latest Release</span>
+      <span class="ski-rel-tag ski-rel-tag--stable">Previous Release</span>
     </div>
     <span class="ski-rel-date">2026-12-01</span>
   </div>
@@ -185,7 +260,7 @@
   <div class="ski-rel-dl-section">
     <p class="ski-rel-dl-heading">Downloads for v1.0.3 (All Supported Platforms)</p>
     <div class="ski-rel-dl-grid">
-      <a class="ski-rel-dl-item" href="/downloads/ski-chrome-latest.zip" download="ski-1.0.3-chrome.zip" data-gh-asset="v1.0.3:chrome">
+      <a class="ski-rel-dl-item" href="https://github.com/WinterJackson/ski/releases/download/v1.0.3/ski-1.0.3-chrome.zip" data-gh-asset="v1.0.3:chrome">
         <div class="ski-rel-dl-info">
           <span class="ski-rel-dl-plat">Chrome · Brave · Arc · Vivaldi · Opera · Kiwi (Android)</span>
           <span class="ski-rel-dl-meta">ski-1.0.3-chrome.zip · MV3 Package · 97.2 KB</span>
@@ -507,7 +582,7 @@
       for (var k = 0; k < assets.length; k++) {
         var a = assets[k];
         if (a && typeof a.name === "string" && a.name.endsWith(suffix) && a.browser_download_url) {
-          if (tag !== "v1.0.3" || kind !== "chrome") {
+          if (tag !== "v1.0.4") {
             el.setAttribute("href", a.browser_download_url);
           }
           el.setAttribute("download", a.name);
