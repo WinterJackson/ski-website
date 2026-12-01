@@ -73,6 +73,7 @@
     var state = {
       enabled: true,
       autoSkip: false,
+      muteAds: true,
       skips: 42,
       toastTimer: null
     };
@@ -83,17 +84,23 @@
       '<div class="ski-sim-top">',
       '  <div class="ski-sim-status"><span class="ski-sim-dot blue" id="hero-dot"></span><span id="hero-power-label" style="color:var(--ski-accent-text,#3ea6ff)">Ski is Active</span></div>',
       '  <div style="display:flex;align-items:center;gap:10px;">',
-      '    <span style="color:var(--ski-subtle,#71717a)">v1.0.1</span>',
+      '    <span style="color:var(--ski-subtle,#71717a)">v1.0.3</span>',
       '    <button type="button" class="ski-sim-switch on" id="hero-power-switch" role="switch" aria-checked="true" aria-label="Toggle Ski Active"><span class="ski-sim-knob"></span></button>',
       '  </div>',
       '</div>',
-      '<div class="ski-sim-center" style="padding:14px 0;">',
+      '<div class="ski-sim-center" style="padding:10px 0;">',
       '  <div id="hero-key-display" style="font-family:\'Martian Mono\',monospace;font-size:52px;letter-spacing:-0.06em;line-height:1;color:var(--ski-accent-text,#3ea6ff);transition:opacity 0.2s;">Tab</div>',
       '  <p id="hero-hint" style="color:var(--ski-muted,#a1a1aa);font-size:14px;margin:4px 0 0;">Press Tab during ads</p>',
       '</div>',
-      '<div class="ski-hero-row">',
-      '  <span style="color:var(--ski-text,#e4e4e7);font-weight:500;">Auto-Skip Ads</span>',
-      '  <button type="button" class="ski-sim-switch" id="hero-autoskip-switch" role="switch" aria-checked="false" aria-label="Auto-Skip Ads"><span class="ski-sim-knob"></span></button>',
+      '<div style="display:flex;flex-direction:column;gap:10px;">',
+      '  <div class="ski-hero-row">',
+      '    <span style="color:var(--ski-text,#e4e4e7);font-weight:500;">Auto-Skip Ads</span>',
+      '    <button type="button" class="ski-sim-switch" id="hero-autoskip-switch" role="switch" aria-checked="false" aria-label="Auto-Skip Ads"><span class="ski-sim-knob"></span></button>',
+      '  </div>',
+      '  <div class="ski-hero-row" style="padding-top:10px;">',
+      '    <span style="color:var(--ski-text,#e4e4e7);font-weight:500;">Mute Ads <span style="font-size:11px;color:var(--ski-muted,#a1a1aa);font-weight:400;">· Silent countdowns</span></span>',
+      '    <button type="button" class="ski-sim-switch on" id="hero-muteads-switch" role="switch" aria-checked="true" aria-label="Mute Ads"><span class="ski-sim-knob"></span></button>',
+      '  </div>',
       '</div>',
       '<div class="ski-sim-bottom" style="padding-top:14px;">',
       '  <div class="ski-hero-stats">',
@@ -113,6 +120,7 @@
     var keyDisplay = card.querySelector("#hero-key-display");
     var hintEl = card.querySelector("#hero-hint");
     var autoSwitch = card.querySelector("#hero-autoskip-switch");
+    var muteSwitch = card.querySelector("#hero-muteads-switch");
     var skipsEl = card.querySelector("#hero-skips");
     var savedEl = card.querySelector("#hero-saved");
     var simBtn = card.querySelector("#hero-sim-btn");
@@ -128,14 +136,21 @@
 
       autoSwitch.classList.toggle("on", state.autoSkip);
       autoSwitch.setAttribute("aria-checked", String(state.autoSkip));
+      autoSwitch.disabled = !state.enabled;
+
+      muteSwitch.classList.toggle("on", state.muteAds);
+      muteSwitch.setAttribute("aria-checked", String(state.muteAds));
+      muteSwitch.disabled = !state.enabled;
+      muteSwitch.style.opacity = state.enabled ? "1" : "0.45";
+      autoSwitch.style.opacity = state.enabled ? "1" : "0.45";
 
       keyDisplay.style.opacity = state.enabled ? "1" : "0.35";
       keyDisplay.textContent = !state.enabled ? "Paused" : state.autoSkip ? "Auto ⚡" : "Tab";
       hintEl.textContent = !state.enabled
         ? "Extension paused — ads will not be skipped"
         : state.autoSkip
-        ? "Auto-skipping enabled — hands-free mode"
-        : "Press Tab during ads";
+        ? (state.muteAds ? "Auto-skip + Auto-mute active — hands-free" : "Auto-skipping enabled — hands-free mode")
+        : (state.muteAds ? "Press Tab during ads · Ad audio muted" : "Press Tab during ads");
 
       skipsEl.textContent = String(state.skips);
       savedEl.textContent = formatSaved(state.skips);
@@ -157,7 +172,14 @@
     });
 
     autoSwitch.addEventListener("click", function () {
+      if (!state.enabled) return;
       state.autoSkip = !state.autoSkip;
+      render();
+    });
+
+    muteSwitch.addEventListener("click", function () {
+      if (!state.enabled) return;
+      state.muteAds = !state.muteAds;
       render();
     });
 
@@ -425,10 +447,13 @@
       '    <a class="ski-install-option" href="/chrome">' +
       '      <div class="ski-install-option-left">' +
       '        <span class="ski-install-option-name">Google Chrome (Manual ZIP)' + (isChrome ? '<span class="ski-install-badge">Recommended</span>' : '') + '</span>' +
-      '        <span class="ski-install-option-desc" id="ski-modal-chrome-desc">95.6 KB ZIP · Step-by-step Load Unpacked guide</span>' +
+      '        <span class="ski-install-option-desc" id="ski-modal-chrome-desc">97.2 KB ZIP · Step-by-step Load Unpacked guide</span>' +
       '      </div>' +
       '      <span class="ski-install-arrow">→</span>' +
       '    </a>' +
+      '  </div>' +
+      '  <div class="ski-install-footer">' +
+      '    <a href="/releases">Version History &amp; All Browser Downloads (v1.0.3) →</a>' +
       '  </div>' +
       '</div>';
 
@@ -520,7 +545,7 @@
           var u = new URL(a.getAttribute("href"), window.location.origin);
           if (u.origin !== window.location.origin) return;
           var p = u.pathname.replace(/\.html$/, "");
-          if (p === "/privacy" || p === "/cookies" || p === "/terms" || p === "/chrome" || p === "/blog" || p.indexOf("/blog/") === 0) {
+          if (p === "/privacy" || p === "/cookies" || p === "/terms" || p === "/chrome" || p === "/releases" || p === "/blog" || p.indexOf("/blog/") === 0) {
             e.preventDefault();
             e.stopPropagation();
             window.location.assign(p + u.search + u.hash);
@@ -687,6 +712,21 @@
               else ca2.textContent = "Chrome (Manual ZIP)";
             }
             edgeRow.parentNode.insertBefore(chromeRow, edgeRow.nextSibling);
+          }
+          if (!ftr.querySelector('a[href="/releases"]')) {
+            var relAnchor = ftr.querySelector('a[href="/chrome"]') ? ftr.querySelector('a[href="/chrome"]').closest("div[data-framer-name]") : edgeRow;
+            var releasesRow = ffRow.cloneNode(true);
+            releasesRow.setAttribute("data-framer-name", "ski-footer-link-releases");
+            var ra = releasesRow.querySelector("a");
+            if (ra) {
+              ra.setAttribute("href", "/releases");
+              ra.removeAttribute("target");
+              ra.removeAttribute("rel");
+              var rs = ra.querySelector("span");
+              if (rs) rs.textContent = "Version History & Releases";
+              else ra.textContent = "Version History & Releases";
+            }
+            relAnchor.parentNode.insertBefore(releasesRow, relAnchor.nextSibling);
           }
         }
       }

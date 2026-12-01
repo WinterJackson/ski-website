@@ -1,6 +1,6 @@
 # Ski Extension Website
 
-Official website for **Ski** — the ultra-lightweight (`< 22 KB`), zero-telemetry, MIT-licensed browser extension that clicks YouTube’s native **Skip Ad** button with one keypress or hands-free Auto-Skip.
+Official website for **Ski** — the ultra-lightweight (`< 28 KB`), zero-telemetry, MIT-licensed browser extension that clicks YouTube’s native **Skip Ad** button with one keypress or hands-free Auto-Skip, with Auto-Mute and opaque ad dimming.
 
 Built by **Winter Jackson** & **Xinteck Digital Solutions** (Nairobi, Kenya).
 
@@ -19,6 +19,9 @@ Built by **Winter Jackson** & **Xinteck Digital Solutions** (Nairobi, Kenya).
   - `/blog/inside-skis-8-signal-engine` — *Inside Ski’s 8-Signal Self-Healing Skip Engine*
   - `/blog/skip-youtube-ads-desktop-mobile-2027` — *How to Skip YouTube Ads Cleanly on Desktop & Mobile*
   - Responsive local `srcset` cover images (`512w`, `768w`, `1024w`, `1200w`), OpenGraph/Twitter meta tags, and `schema.org` `Article` JSON-LD.
+- **Version History & Platform Downloads (`/releases`) & Chrome Manual Install (`/chrome`):**
+  - `/releases` — Complete changelog & download matrix from `v0.1.0` to `v1.0.3` across Chrome/Chromium, Firefox (Desktop & Android), Microsoft Edge, Kiwi Browser, and Source Code archives.
+  - `/chrome` — Dedicated Chrome/Chromium Load Unpacked guide synced with the latest `-chrome.zip` release.
 - **Legal & Compliance Pages:**
   - `/privacy` — Privacy Policy (Kenya Data Protection Act, 2019 Cap. 411C, ODPC, GDPR, CCPA/CPRA, and browser store disclosures)
   - `/cookies` — Cookies & Local Storage Policy (Kenya DPA 2019, ePrivacy Directive, UK PECR)
@@ -31,6 +34,10 @@ Built by **Winter Jackson** & **Xinteck Digital Solutions** (Nairobi, Kenya).
 ```text
 .
 ├── index.html                  # Homepage (Hero, Marquee, Comparison, Under the Hood, Simulator, Blog, FAQ)
+├── releases.html               # Version history & multi-platform download archive (/releases)
+├── chrome.html                 # Chrome/Chromium manual install guide (/chrome)
+├── downloads/
+│   └── ski-chrome-latest.zip   # Latest Chrome MV3 archive mirror
 ├── blog.html                   # Blog index
 ├── blog/
 │   ├── why-native-automation-wins.html
@@ -63,7 +70,7 @@ Then open `http://localhost:8000`.
 
 ## Deployment (Vercel)
 
-`vercel.json` is pre-configured for zero-build static deployment with clean URLs (`/blog`, `/privacy`, `/cookies`, `/terms`, `/blog/...`):
+`vercel.json` is pre-configured for zero-build static deployment with clean URLs (`/releases`, `/chrome`, `/blog`, `/privacy`, `/cookies`, `/terms`, `/blog/...`):
 
 ```json
 {
