@@ -20,7 +20,7 @@ Built by **Winter Jackson** & **Xinteck Digital Solutions** (Nairobi, Kenya).
   - `/blog/skip-youtube-ads-desktop-mobile-2027` — *How to Skip YouTube Ads Cleanly on Desktop & Mobile*
   - Responsive local `srcset` cover images (`512w`, `768w`, `1024w`, `1200w`), OpenGraph/Twitter meta tags, and `schema.org` `Article` JSON-LD.
 - **Version History & Platform Downloads (`/releases`) & Chrome Manual Install (`/chrome`):**
-  - `/releases` — Complete changelog & download matrix from `v0.1.0` to `v1.0.4` across Chrome/Chromium, Firefox (Desktop & Android), Microsoft Edge, Kiwi Browser, Smart TV / HTPC browsers, and Source Code archives.
+  - `/releases` — Complete changelog & download matrix from `v0.1.0` to `v1.0.5` across Chrome/Chromium, Firefox (Desktop & Android), Microsoft Edge, Kiwi Browser, Smart TV / HTPC browsers, and Source Code archives.
   - `/chrome` — Dedicated Chrome/Chromium Load Unpacked guide synced with the latest `-chrome.zip` release.
 - **Legal & Compliance Pages:**
   - `/privacy` — Privacy Policy (Kenya Data Protection Act, 2019 Cap. 411C, ODPC, GDPR, CCPA/CPRA, and browser store disclosures)

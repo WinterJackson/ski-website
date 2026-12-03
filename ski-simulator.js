@@ -84,7 +84,7 @@
       '<div class="ski-sim-top">',
       '  <div class="ski-sim-status"><span class="ski-sim-dot blue" id="hero-dot"></span><span id="hero-power-label" style="color:var(--ski-accent-text,#3ea6ff)">Ski is Active</span></div>',
       '  <div style="display:flex;align-items:center;gap:10px;">',
-      '    <span style="color:var(--ski-subtle,#71717a)">v1.0.4</span>',
+      '    <span style="color:var(--ski-subtle,#71717a)">v1.0.5</span>',
       '    <button type="button" class="ski-sim-switch on" id="hero-power-switch" role="switch" aria-checked="true" aria-label="Toggle Ski Active"><span class="ski-sim-knob"></span></button>',
       '  </div>',
       '</div>',
@@ -447,13 +447,13 @@
       '    <a class="ski-install-option" href="/chrome">' +
       '      <div class="ski-install-option-left">' +
       '        <span class="ski-install-option-name">Google Chrome (Manual ZIP)' + (isChrome ? '<span class="ski-install-badge">Recommended</span>' : '') + '</span>' +
-      '        <span class="ski-install-option-desc" id="ski-modal-chrome-desc">101.5 KB ZIP · Step-by-step Load Unpacked guide</span>' +
+      '        <span class="ski-install-option-desc" id="ski-modal-chrome-desc">111.2 KB ZIP · Step-by-step Load Unpacked guide</span>' +
       '      </div>' +
       '      <span class="ski-install-arrow">→</span>' +
       '    </a>' +
       '  </div>' +
       '  <div class="ski-install-footer">' +
-      '    <a href="/releases">Version History &amp; All Browser Downloads (v1.0.4) →</a>' +
+      '    <a href="/releases">Version History &amp; All Browser Downloads (v1.0.5) →</a>' +
       '  </div>' +
       '</div>';
 

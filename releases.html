@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Version History &amp; Platform Downloads | Ski Extension</title>
-<meta name="description" content="Browse Ski Extension release history from v0.1.0 to v1.0.4 with detailed feature upgrades, bug fixes, and direct downloads for Chrome, Firefox, Edge, Android, Smart TV browsers, and Source Code.">
+<meta name="description" content="Browse Ski Extension release history from v0.1.0 to v1.0.5 with detailed feature upgrades, bug fixes, and direct downloads for Chrome, Firefox, Edge, Android, Smart TV browsers, and Source Code.">
 <link rel="canonical" href="https://ski.xinteck.co.ke/releases">
 <link rel="icon" type="image/png" href="/icon/128.png">
 <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
@@ -108,7 +108,7 @@
 </dialog>
 
 <main class="ski-legal-main">
-<div class="ski-legal-badge"><span>Release Archive · v0.1.0 → v1.0.4</span></div>
+<div class="ski-legal-badge"><span>Release Archive · v0.1.0 → v1.0.5</span></div>
 <h1 class="ski-legal-title">Version History &amp; Downloads</h1>
 <p class="ski-legal-meta">Detailed upgrades and direct package archives for every Ski Extension release across Chrome, Brave, Arc, Vivaldi, Opera, Firefox Desktop &amp; Android, Microsoft Edge, Kiwi Browser, Smart TV / HTPC browsers, and Source Code.</p>
 
@@ -133,8 +133,9 @@
 
 <div class="ski-rel-toolbar">
   <div class="ski-rel-pills" id="ski-rel-filter-pills" role="tablist" aria-label="Filter by release version">
-    <button type="button" class="ski-rel-pill is-active" data-ver-filter="all">All Versions (6)</button>
-    <a class="ski-rel-pill" href="#v1.0.4" data-ver-filter="v1.0.4">v1.0.4 Latest</a>
+    <button type="button" class="ski-rel-pill is-active" data-ver-filter="all">All Versions (7)</button>
+    <a class="ski-rel-pill" href="#v1.0.5" data-ver-filter="v1.0.5">v1.0.5 Latest</a>
+    <a class="ski-rel-pill" href="#v1.0.4" data-ver-filter="v1.0.4">v1.0.4</a>
     <a class="ski-rel-pill" href="#v1.0.3" data-ver-filter="v1.0.3">v1.0.3</a>
     <a class="ski-rel-pill" href="#v1.0.2" data-ver-filter="v1.0.2">v1.0.2</a>
     <a class="ski-rel-pill" href="#v1.0.1" data-ver-filter="v1.0.1">v1.0.1</a>
@@ -144,12 +145,78 @@
   <a class="ski-rel-pill" href="https://github.com/WinterJackson/ski/releases" target="_blank" rel="noopener noreferrer">GitHub Releases ↗</a>
 </div>
 
+<!-- v1.0.5 -->
+<article class="ski-legal-card ski-rel-card ski-rel-card--latest" id="v1.0.5" data-version="v1.0.5">
+  <div class="ski-rel-head">
+    <div class="ski-rel-ver-row">
+      <h2 class="ski-rel-ver">v1.0.5</h2>
+      <span class="ski-rel-tag ski-rel-tag--latest">Latest Release</span>
+    </div>
+    <span class="ski-rel-date">2026-12-03</span>
+  </div>
+  <p class="ski-rel-summary">Introduces <strong>Creator Allowlisting</strong> ("Support this channel"), <strong>Per-Device Sync Decoupling &amp; JSON Backup/Restore</strong>, <strong>Auto-Dismiss "Continue watching?" Idle Prompts</strong>, a <strong>Two-Corner Responsive Blackout Curtain Overlay</strong>, wider full-tab Options &amp; Popup UI, and real Chromium/Firefox Playwright compositing E2E tests.</p>
+
+  <div class="ski-rel-changes">
+    <div class="ski-rel-group">
+      <span class="ski-rel-group-title ski-rel-group-title--added">Added</span>
+      <ul>
+        <li><strong>Creator Allowlist ("Support Favorite Channels")</strong>: One-click <strong>Support this channel</strong> toggle in the Popup + full Allowlist manager in Options pauses auto-skip, Auto-Mute, and blackout dimming on chosen creators across Desktop, Mobile, and active Shorts, and tints that tab's badge green (<code>SUP</code>).</li>
+        <li><strong>Per-Device Sync Toggle &amp; JSON Backup/Restore</strong>: Disable cross-device sync in Options to isolate a TV or dedicated browser onto local storage, and export/import strictly validated JSON settings backups (<code>ski-settings-v1</code>).</li>
+        <li><strong>Auto-Dismiss "Continue watching?" Prompts</strong>: Opt-in watcher safely clicks <strong>Yes</strong> on YouTube's idle pause prompt and resumes playback (ignores destructive dialogs with a 1500ms cooldown).</li>
+        <li><strong>Two-Corner Responsive Blackout Curtain Overlay</strong>: Top-left displays the circular creator avatar + video title &amp; channel name; bottom-left displays the circular Ski logo + next playlist video title, scaling smoothly via CSS container queries across miniplayer, Shorts, desktop, and fullscreen.</li>
+        <li><strong>Real-Browser Playwright E2E Suite &amp; ESLint 9 CI</strong>: Cross-browser Chromium &amp; Firefox compositing and pixel-leakage verification alongside automated <code>v*</code> tag GitHub Releases with <code>SHA256SUMS.txt</code>.</li>
+      </ul>
+    </div>
+    <div class="ski-rel-group">
+      <span class="ski-rel-group-title ski-rel-group-title--changed">Improved</span>
+      <ul>
+        <li><strong>Wider, More Spacious Settings Windows</strong>: Widened the toolbar Popup (<code>440px</code>) and set Options to open in a full <code>860px</code> browser tab (<code>open_in_tab: true</code>) with increased card/row breathing room.</li>
+        <li><strong>Hardened SPA Channel Hydration</strong>: Updated <code>refreshActiveChannel()</code> and background tab caching so channel switches, Unicode <code>@handles</code>, and background tabs sync accurately without flicker.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="ski-rel-dl-section">
+    <p class="ski-rel-dl-heading">Downloads for v1.0.5 (All Supported Platforms)</p>
+    <div class="ski-rel-dl-grid">
+      <a class="ski-rel-dl-item" href="/downloads/ski-chrome-latest.zip" download="ski-1.0.5-chrome.zip" data-gh-asset="v1.0.5:chrome">
+        <div class="ski-rel-dl-info">
+          <span class="ski-rel-dl-plat">Chrome · Brave · Arc · Vivaldi · Opera · Kiwi (Android)</span>
+          <span class="ski-rel-dl-meta">ski-1.0.5-chrome.zip · MV3 Package · 111.2 KB</span>
+        </div>
+        <span class="ski-rel-dl-action">⬇ ZIP</span>
+      </a>
+      <a class="ski-rel-dl-item" href="/downloads/ski-firefox-latest.zip" download="ski-1.0.5-firefox.zip" data-gh-asset="v1.0.5:firefox">
+        <div class="ski-rel-dl-info">
+          <span class="ski-rel-dl-plat">Firefox (Desktop, Android &amp; Smart TV)</span>
+          <span class="ski-rel-dl-meta">ski-1.0.5-firefox.zip · MV2 Package · 111.2 KB</span>
+        </div>
+        <span class="ski-rel-dl-action">⬇ ZIP</span>
+      </a>
+      <a class="ski-rel-dl-item" href="https://microsoftedge.microsoft.com/addons/detail/pioiiocaghilendifkgpmmflioejdjgh" target="_blank" rel="noopener noreferrer">
+        <div class="ski-rel-dl-info">
+          <span class="ski-rel-dl-plat">Microsoft Edge (Store + MV3 ZIP)</span>
+          <span class="ski-rel-dl-meta">Edge Add-ons Store · or load ski-1.0.5-chrome.zip</span>
+        </div>
+        <span class="ski-rel-dl-action">Store ↗</span>
+      </a>
+      <a class="ski-rel-dl-item" href="/downloads/ski-sources-latest.zip" download="ski-1.0.5-sources.zip" data-gh-asset="v1.0.5:sources">
+        <div class="ski-rel-dl-info">
+          <span class="ski-rel-dl-plat">Source Code Archive</span>
+          <span class="ski-rel-dl-meta">ski-1.0.5-sources.zip · Full WXT/TS Source · 232.2 KB</span>
+        </div>
+        <span class="ski-rel-dl-action">⬇ ZIP</span>
+      </a>
+    </div>
+  </div>
+</article>
+
 <!-- v1.0.4 -->
-<article class="ski-legal-card ski-rel-card ski-rel-card--latest" id="v1.0.4" data-version="v1.0.4">
+<article class="ski-legal-card ski-rel-card" id="v1.0.4" data-version="v1.0.4">
   <div class="ski-rel-head">
     <div class="ski-rel-ver-row">
       <h2 class="ski-rel-ver">v1.0.4</h2>
-      <span class="ski-rel-tag ski-rel-tag--latest">Latest Release</span>
+      <span class="ski-rel-tag ski-rel-tag--stable">Previous Release</span>
     </div>
     <span class="ski-rel-date">2026-12-01</span>
   </div>
@@ -186,14 +253,14 @@
   <div class="ski-rel-dl-section">
     <p class="ski-rel-dl-heading">Downloads for v1.0.4 (All Supported Platforms)</p>
     <div class="ski-rel-dl-grid">
-      <a class="ski-rel-dl-item" href="/downloads/ski-chrome-latest.zip" download="ski-1.0.4-chrome.zip" data-gh-asset="v1.0.4:chrome">
+      <a class="ski-rel-dl-item" href="https://github.com/WinterJackson/ski/releases/download/v1.0.4/ski-1.0.4-chrome.zip" data-gh-asset="v1.0.4:chrome">
         <div class="ski-rel-dl-info">
           <span class="ski-rel-dl-plat">Chrome · Brave · Arc · Vivaldi · Opera · Kiwi (Android)</span>
           <span class="ski-rel-dl-meta">ski-1.0.4-chrome.zip · MV3 Package · 101.5 KB</span>
         </div>
         <span class="ski-rel-dl-action">⬇ ZIP</span>
       </a>
-      <a class="ski-rel-dl-item" href="/downloads/ski-firefox-latest.zip" download="ski-1.0.4-firefox.zip" data-gh-asset="v1.0.4:firefox">
+      <a class="ski-rel-dl-item" href="https://github.com/WinterJackson/ski/releases/download/v1.0.4/ski-1.0.4-firefox.zip" data-gh-asset="v1.0.4:firefox">
         <div class="ski-rel-dl-info">
           <span class="ski-rel-dl-plat">Firefox (Desktop, Android &amp; Smart TV)</span>
           <span class="ski-rel-dl-meta">ski-1.0.4-firefox.zip · MV2 Package · 101.5 KB</span>
@@ -207,7 +274,7 @@
         </div>
         <span class="ski-rel-dl-action">Store ↗</span>
       </a>
-      <a class="ski-rel-dl-item" href="/downloads/ski-sources-latest.zip" download="ski-1.0.4-sources.zip" data-gh-asset="v1.0.4:sources">
+      <a class="ski-rel-dl-item" href="https://github.com/WinterJackson/ski/releases/download/v1.0.4/ski-1.0.4-sources.zip" data-gh-asset="v1.0.4:sources">
         <div class="ski-rel-dl-info">
           <span class="ski-rel-dl-plat">Source Code Archive</span>
           <span class="ski-rel-dl-meta">ski-1.0.4-sources.zip · Full WXT/TS Source · 208.5 KB</span>
@@ -582,7 +649,7 @@
       for (var k = 0; k < assets.length; k++) {
         var a = assets[k];
         if (a && typeof a.name === "string" && a.name.endsWith(suffix) && a.browser_download_url) {
-          if (tag !== "v1.0.4") {
+          if (tag !== "v1.0.5") {
             el.setAttribute("href", a.browser_download_url);
           }
           el.setAttribute("download", a.name);
